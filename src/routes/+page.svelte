@@ -31,21 +31,33 @@
 
 <style>
   .wrapper {
-    display: flex;
-    gap: 5rem;
-    height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.fixes {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 72px;
   }
 
   .fixes {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    height: 100%;
+    flex: 2 1 0;
+    min-width: 0;
   }
 
   aside {
-    max-width: 30rem;
+    flex: 1 1 0;
+    max-width: 400px;
   }
+}
 
   button {
     text-align: left;
@@ -58,9 +70,9 @@
   del,
   ins {
     display: block;
-    font-size: 3rem;
-    font-family: Monospace;
-    line-clamp: clamp(20px, 3vw, 42px);
+    font-size: clamp(20px, 3vw, 42px);
+    font-family: monospace;
+    overflow-wrap: anywhere;
     line-height: 1.3;
   }
 
@@ -78,10 +90,4 @@
     background: #f1ebfd;
   }
 
-  @media (max-width: 767px) {
-    .wrapper {
-      flex-direction: column;
-      justify-content: space-between;
-    }
-  }
 </style>
